@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Activity, Gauge, Zap, Target } from 'lucide-react';
 
 export default function StatsPage({ todayStrokes, allHistory }) {
     const [statsScope, setStatsScope] = useState('today');
@@ -18,10 +19,18 @@ export default function StatsPage({ todayStrokes, allHistory }) {
         const avg = (arr) => arr.length ? Math.round(arr.reduce((sum, s) => sum + s.speed, 0) / arr.length) : 0;
         const max = (arr) => arr.length ? Math.max(...arr.map((s) => s.speed)) : 0;
 
+        const avgSweetSpot = (arr) => {
+            const valid = arr.filter((s) => s.sweetSpot !== null && s.sweetSpot !== undefined);
+            return valid.length ? Math.round(valid.reduce((sum, s) => sum + s.sweetSpot, 0) / valid.length) : null;
+        };
+
         return {
             total,
             avgSpeed: avg(source),
             maxSpeed: max(source),
+            avgSweetSpot: avgSweetSpot(source),
+            fhSweetSpot: avgSweetSpot(fhStrokes),
+            bhSweetSpot: avgSweetSpot(bhStrokes),
             fhCount: fhStrokes.length,
             bhCount: bhStrokes.length,
             fhPct: Math.round((fhStrokes.length / total) * 100),
@@ -64,20 +73,37 @@ export default function StatsPage({ todayStrokes, allHistory }) {
                 <>
                     <div className="kpi-grid four-cols">
                         <div className="card kpi-card">
-                            <span className="card-title">CELKEM ÚDERŮ</span>
+                            <div className="kpi-header">
+                                <span className="card-title">CELKEM ÚDERŮ</span>
+                                <div className="kpi-icon"><Activity size={16} /></div>
+                            </div>
                             <div className="kpi-value">{detailedStats.total}</div>
                         </div>
+
                         <div className="card kpi-card">
-                            <span className="card-title">PRŮMĚRNÁ RYCHLOST</span>
+                            <div className="kpi-header">
+                                <span className="card-title">PRŮMĚRNÁ RYCHLOST</span>
+                                <div className="kpi-icon"><Gauge size={16} /></div>
+                            </div>
                             <div className="kpi-value">{detailedStats.avgSpeed} <small>km/h</small></div>
                         </div>
+
                         <div className="card kpi-card">
-                            <span className="card-title">MAXIMÁLNÍ RYCHLOST</span>
+                            <div className="kpi-header">
+                                <span className="card-title">MAXIMÁLNÍ RYCHLOST</span>
+                                <div className="kpi-icon clay"><Zap size={16} /></div>
+                            </div>
                             <div className="kpi-value clay">{detailedStats.maxSpeed} <small>km/h</small></div>
                         </div>
+
                         <div className="card kpi-card">
-                            <span className="card-title">PRŮMĚR FH / BH</span>
-                            <div className="kpi-value">{detailedStats.fhAvgSpeed} / {detailedStats.bhAvgSpeed} <small>km/h</small></div>
+                            <div className="kpi-header">
+                                <span className="card-title">ČISTOTA ZÁSAHU</span>
+                                <div className="kpi-icon"><Target size={16} /></div>
+                            </div>
+                            <div className="kpi-value">
+                                {detailedStats.avgSweetSpot !== null ? <>{detailedStats.avgSweetSpot} <small>%</small></> : '--'}
+                            </div>
                         </div>
                     </div>
 
@@ -86,7 +112,7 @@ export default function StatsPage({ todayStrokes, allHistory }) {
                             <span className="card-title">POMĚR FORHEND VS. BEKHEND</span>
                             <div className="stat-bar-block">
                                 <div className="stat-bar-labels">
-                                    <span>Forhend ({detailedStats.fhCount})</span>
+                                    <span>Forhend ({detailedStats.fhCount} • Ø {detailedStats.fhAvgSpeed} km/h)</span>
                                     <strong>{detailedStats.fhPct} %</strong>
                                 </div>
                                 <div className="stat-track">
@@ -96,13 +122,37 @@ export default function StatsPage({ todayStrokes, allHistory }) {
 
                             <div className="stat-bar-block">
                                 <div className="stat-bar-labels">
-                                    <span>Bekhend ({detailedStats.bhCount})</span>
+                                    <span>Bekhend ({detailedStats.bhCount} • Ø {detailedStats.bhAvgSpeed} km/h)</span>
                                     <strong>{detailedStats.bhPct} %</strong>
                                 </div>
                                 <div className="stat-track">
                                     <div className="stat-fill bh" style={{ width: `${detailedStats.bhPct}%` }} />
                                 </div>
                             </div>
+
+                            {detailedStats.avgSweetSpot !== null && (
+                                <>
+                                    <span className="card-title" style={{ marginTop: 6 }}>KVALITA ZÁSAHU (SWEET-SPOT)</span>
+                                    <div className="stat-bar-block">
+                                        <div className="stat-bar-labels">
+                                            <span>Forhend čistota</span>
+                                            <strong>{detailedStats.fhSweetSpot ?? '--'} %</strong>
+                                        </div>
+                                        <div className="stat-track">
+                                            <div className="stat-fill volley" style={{ width: `${detailedStats.fhSweetSpot || 0}%` }} />
+                                        </div>
+                                    </div>
+                                    <div className="stat-bar-block">
+                                        <div className="stat-bar-labels">
+                                            <span>Bekhend čistota</span>
+                                            <strong>{detailedStats.bhSweetSpot ?? '--'} %</strong>
+                                        </div>
+                                        <div className="stat-track">
+                                            <div className="stat-fill volley" style={{ width: `${detailedStats.bhSweetSpot || 0}%` }} />
+                                        </div>
+                                    </div>
+                                </>
+                            )}
                         </section>
 
                         <section className="card stats-card">

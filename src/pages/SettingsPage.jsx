@@ -1,10 +1,13 @@
 import React from 'react';
+import { Sun, Moon } from 'lucide-react';
 
 export default function SettingsPage({
     racketProfile,
     setRacketProfile,
     batteryLevel,
-    totalStrokesCount
+    totalStrokesCount,
+    theme,
+    setTheme
 }) {
     return (
         <div className="dashboard-top-grid">
@@ -44,7 +47,28 @@ export default function SettingsPage({
             </section>
 
             <section className="card settings-card">
-                <span className="card-title">HARDWARE & BLUETOOTH</span>
+                <span className="card-title">VZHLED APLIKACE</span>
+                <div className="form-group">
+                    <label>Barevný režim</label>
+                    <div className="filter-group">
+                        <button
+                            type="button"
+                            className={`filter-pill theme-pill ${theme === 'light' ? 'active' : ''}`}
+                            onClick={() => setTheme('light')}
+                        >
+                            <Sun size={15} /> Světlý režim
+                        </button>
+                        <button
+                            type="button"
+                            className={`filter-pill theme-pill ${theme === 'dark' ? 'active' : ''}`}
+                            onClick={() => setTheme('dark')}
+                        >
+                            <Moon size={15} /> Tmavý režim
+                        </button>
+                    </div>
+                </div>
+
+                <span className="card-title" style={{ marginTop: 8 }}>HARDWARE & BLUETOOTH</span>
                 <div className="settings-info-row">
                     <span>Zařízení</span>
                     <strong>AceSense-Projekt (XIAO nRF52840)</strong>

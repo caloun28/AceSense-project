@@ -6,7 +6,6 @@ import DashboardPage from './pages/DashboardPage';
 import HistoryPage from './pages/HistoryPage';
 import StatsPage from './pages/StatsPage';
 import SettingsPage from './pages/SettingsPage';
-import './App.css';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -25,6 +24,15 @@ export default function App() {
       return { brand: 'HEAD', model: 'Graphene 360 Speed Lite', hand: 'Pravák' };
     }
   });
+
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('acesense_theme') || 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('acesense_theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     try {
@@ -98,6 +106,8 @@ export default function App() {
               setRacketProfile={setRacketProfile}
               batteryLevel={batteryLevel}
               totalStrokesCount={allHistory.length}
+              theme={theme}
+              setTheme={setTheme}
             />
           )}
         </main>

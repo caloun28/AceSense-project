@@ -1,0 +1,81 @@
+:root {
+    --bg-color: #f4f2ee;
+    --surface: #ffffff;
+    --surface-border: #e8e2da;
+    --text-main: #231f1e;
+    --text-muted: #8c827a;
+    --bh-color: #3b4252;
+    --card-shadow: 0 8px 24px rgba(74, 66, 59, 0.089);
+
+    --clay-solid: #c85a32;
+    --clay-hover: #b34e29;
+    --clay-surface: rgba(200, 90, 50, 0.09);
+    --clay-border: rgba(200, 90, 50, 0.25);
+    --clay-badge-bg: rgba(200, 90, 50, 0.14);
+    --clay-surface-solid: #fbf2ef;
+
+    --status-connected: #2d8a56;
+    --status-connected-bg: rgba(45, 138, 86, 0.12);
+    --status-searching: #d97706;
+    --status-disconnected: #b91c1c;
+    --status-disconnected-bg: rgba(185, 28, 28, 0.1);
+
+    --radius-sm: 8px;
+    --radius-md: 16px;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0b0a09;
+    --surface: #131110;
+    --surface-border: #241f1c;
+    --text-main: #f5f1ed;
+    --text-muted: #948a83;
+    --bh-color: #94a3b8;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.611);
+
+    --clay-solid: #de683e;
+    --clay-hover: #c85a32;
+    --clay-surface: rgba(222, 104, 62, 0.14);
+    --clay-border: rgba(222, 104, 62, 0.3);
+    --clay-badge-bg: rgba(222, 104, 62, 0.2);
+    --clay-surface-solid: #1e1613;
+
+    --status-connected: #4ade80;
+    --status-connected-bg: rgba(74, 222, 128, 0.12);
+    --status-searching: #fbbf24;
+    --status-disconnected: #f87171;
+    --status-disconnected-bg: rgba(248, 113, 113, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    width: 100%;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    background: linear-gradient(to bottom left, #f9ebde 0%, #fcfaf7 50%, #f9ebde 100%);
+    background-attachment: fixed;
+}
+
+[data-theme="dark"] body {
+    background: radial-gradient(circle at top right, #2a1812 0%, #0e0c0b 48%, #080706 100%);
+    background-attachment: fixed;
+}
+
+#root {
+    width: 100%;
+}
+
+.text-clay {
+    color: var(--clay-solid);
+}
+
+.w-full {
+    width: 100%;
+}

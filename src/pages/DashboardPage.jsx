@@ -54,7 +54,14 @@ export default function DashboardPage({
                                 <span className="stroke-speed">{latestStroke.speed} km/h</span>
                             </div>
                             <div className="card-meta">
-                                <span className="rally-badge-hero">Výměna #{latestStroke.rallyId}</span>
+                                <div className="meta-badges">
+                                    <span className="rally-badge-hero">Výměna #{latestStroke.rallyId}</span>
+                                    {latestStroke.sweetSpot !== null && (
+                                        <span className={`sweetspot-badge ${latestStroke.sweetSpot >= 80 ? 'good' : latestStroke.sweetSpot >= 55 ? 'mid' : 'low'}`}>
+                                            Zásah {latestStroke.sweetSpot} %
+                                        </span>
+                                    )}
+                                </div>
                                 <span>Čas: {latestStroke.timestamp}</span>
                             </div>
                         </>

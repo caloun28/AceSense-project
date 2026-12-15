@@ -25,6 +25,7 @@ export function useStrokes(dateFilter = 'today', sideFilter = 'all') {
         side: row.side,
         type: row.stroke_type,
         speed: row.speed,
+        sweetSpot: row.sweet_spot ?? null,
         realDate: new Date(row.created_at),
         timestamp: formatTime(row.created_at)
     });
@@ -80,6 +81,7 @@ export function useStrokes(dateFilter = 'today', sideFilter = 'all') {
                         side: strokeWithContext.side,
                         stroke_type: strokeWithContext.type,
                         speed: strokeWithContext.speed,
+                        sweet_spot: strokeWithContext.sweetSpot ?? null,
                         created_at: strokeWithContext.realDate.toISOString()
                     }
                 ])

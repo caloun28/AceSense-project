@@ -1,0 +1,292 @@
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.sidebar {
+    display: none;
+}
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 76px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--surface-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.mobile-brand {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--clay-solid);
+}
+
+.page-title {
+    display: none;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mobile-battery-badge {
+    padding: 5px 8px;
+    font-size: 0.75rem;
+    gap: 4px;
+}
+
+.page-content {
+    width: 100%;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* MOBILNÍ SPODNÍ NAVIGACE */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    border-top: 1px solid var(--surface-border);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 20;
+}
+
+.bottom-nav-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.bottom-nav-item.active {
+    color: var(--clay-solid);
+}
+
+/* SKLENĚNÝ VZHLED LIŠT (SVĚTLÝ I TMAVÝ REŽIM) */
+.sidebar,
+.topbar {
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(14px);
+    border-color: rgba(200, 90, 50, 0.12);
+}
+
+.bottom-nav {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+}
+
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .topbar {
+    background: rgba(16, 14, 13, 0.55);
+    backdrop-filter: blur(14px);
+    border-color: #241f1c;
+}
+
+[data-theme="dark"] .bottom-nav {
+    background: rgba(16, 14, 13, 0.88);
+    backdrop-filter: blur(14px);
+}
+
+/* RESPONZIVITA NAVIGACE */
+@media (max-width: 400px) {
+    .topbar {
+        padding: 12px 10px;
+        gap: 6px;
+    }
+
+    .mobile-brand {
+        font-size: 1.15rem;
+    }
+
+    .topbar-actions {
+        gap: 6px;
+    }
+}
+
+/* TABLET (768px – 1099px: KOMPAKTNÍ SIDEBAR) */
+@media (min-width: 768px) {
+
+    .bottom-nav,
+    .mobile-brand,
+    .mobile-battery-badge {
+        display: none;
+    }
+
+    .page-title {
+        display: block;
+    }
+
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 76px;
+        flex-shrink: 0;
+        border-right: 1px solid var(--surface-border);
+        padding: 20px 10px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        transition: width 0.2s ease;
+    }
+
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 1.45rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        padding: 6px 0 24px 0;
+    }
+
+    .sidebar-brand span,
+    .nav-item span,
+    .sidebar-footer .battery-badge span {
+        display: none;
+    }
+
+    .brand-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--clay-solid);
+        flex-shrink: 0;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+    }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: var(--radius-sm);
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+    .nav-item:hover {
+        background: var(--bg-color);
+        color: var(--text-main);
+    }
+
+    .nav-item.active {
+        background: var(--clay-surface);
+        color: var(--clay-solid);
+    }
+
+    .sidebar-footer {
+        padding-top: 12px;
+        border-top: 1px solid var(--surface-border);
+        display: flex;
+        justify-content: center;
+    }
+
+    .sidebar-footer .battery-badge {
+        padding: 8px;
+        justify-content: center;
+    }
+
+    .main-area {
+        padding-bottom: 24px;
+    }
+
+    .topbar {
+        padding: 16px 24px;
+    }
+
+    .page-content {
+        padding: 20px 24px;
+        gap: 18px;
+    }
+}
+
+/* PLNÝ DESKTOP (>= 1100px: ROZBALENÝ SIDEBAR) */
+@media (min-width: 1100px) {
+    .sidebar {
+        width: 240px;
+        padding: 20px 14px;
+    }
+
+    .sidebar-brand {
+        justify-content: flex-start;
+        padding: 4px 12px 24px 12px;
+    }
+
+    .sidebar-brand span,
+    .nav-item span,
+    .sidebar-footer .battery-badge span {
+        display: inline;
+    }
+
+    .brand-dot {
+        width: 12px;
+        height: 12px;
+    }
+
+    .nav-item {
+        justify-content: flex-start;
+        padding: 11px 14px;
+    }
+
+    .sidebar-footer {
+        display: block;
+    }
+
+    .sidebar-footer .battery-badge {
+        padding: 7px 11px;
+        justify-content: flex-start;
+    }
+
+    .topbar {
+        padding: 16px 28px;
+    }
+
+    .page-content {
+        padding: 24px 28px;
+        gap: 20px;
+    }
+}

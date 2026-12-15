@@ -37,6 +37,7 @@ export function useAceSenseBLE(onStrokeReceived) {
         const speedRaw = dataParts[1] || '0';
         const speed = parseInt(speedRaw, 10) || 0;
         const rallyId = parseInt(dataParts[2], 10) || 1;
+        const sweetSpot = dataParts[3] !== undefined ? parseInt(dataParts[3], 10) : null;
 
         let side = code.startsWith('BH') ? 'Bekhend' : 'Forhend';
         let type = 'Úder';
@@ -69,6 +70,7 @@ export function useAceSenseBLE(onStrokeReceived) {
             side,
             type,
             speed,
+            sweetSpot,
         };
     };
 
