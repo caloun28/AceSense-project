@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Battery, ChevronRight } from 'lucide-react';
-import { formatStrokeCount } from '../utils/formatters';
+import { formatStrokeCount, getSweetSpotInfo } from '../utils/formatters';
 
 export default function DashboardPage({
     racketProfile,
@@ -25,6 +25,8 @@ export default function DashboardPage({
 
         return { maxSpeed, currentRallyCount };
     }, [todayStrokes]);
+
+    const latestSweetSpot = getSweetSpotInfo(latestStroke?.sweetSpot);
 
     return (
         <>
@@ -56,9 +58,9 @@ export default function DashboardPage({
                             <div className="card-meta">
                                 <div className="meta-badges">
                                     <span className="rally-badge-hero">Výměna #{latestStroke.rallyId}</span>
-                                    {latestStroke.sweetSpot !== null && (
-                                        <span className={`sweetspot-badge ${latestStroke.sweetSpot >= 80 ? 'good' : latestStroke.sweetSpot >= 55 ? 'mid' : 'low'}`}>
-                                            Zásah {latestStroke.sweetSpot} %
+                                    {latestSweetSpot && (
+                                        <span className={`sweetspot-badge ${latestSweetSpot.tier}`}>
+                                            Čistota {latestStroke.sweetSpot} % • {latestSweetSpot.label}
                                         </span>
                                     )}
                                 </div>
@@ -98,18 +100,28 @@ export default function DashboardPage({
                     <p className="placeholder-text">Zatím prázdno</p>
                 ) : (
                     <ul className="history-list">
-                        {todayStrokes.slice(0, 5).map((item, idx) => (
-                            <li
-                                key={item.dbId || `recent-${item.id}-${idx}`}
-                                className={`history-item ${item.side === 'Forhend' ? 'fh' : 'bh'}`}
-                            >
-                                <div className="history-item-left">
-                                    <span className="history-time">[{item.timestamp}]</span>
-                                    <span className="history-tag">{item.side} {item.type}</span>
-                                </div>
-                                <span className="history-speed">{item.speed} km/h</span>
-                            </li>
-                        ))}
+                        {todayStrokes.slice(0, 5).map((item, idx) => {
+                            const spot = getSweetSpotInfo(item.sweetSpot);
+                            return (
+                                <li
+                                    key={item.dbId || `recent-${item.id}-${idx}`}
+                                    className={`history-item ${item.side === 'Forhend' ? 'fh' : 'bh'}`}
+                                >
+                                    <div className="history-item-left">
+                                        <span className="history-time">[{item.timestamp}]</span>
+                                        <span className="history-tag">{item.side} {item.type}</span>
+                                    </div>
+                                    <div className="history-item-right">
+                                        {spot && (
+                                            <span className={`history-sweetspot ${spot.tier}`}>
+                                                {item.sweetSpot}% ({spot.label})
+                                            </span>
+                                        )}
+                                        <span className="history-speed">{item.speed} km/h</span>
+                                    </div>
+                                </li>
+                            );
+                        })}
                     </ul>
                 )}
             </section>

@@ -607,6 +607,131 @@
     border: 1px solid var(--surface-border);
 }
 
+.history-sweetspot.good {
+    background: var(--status-connected-bg);
+    color: var(--status-connected);
+    border-color: transparent;
+}
+
+.history-sweetspot.mid {
+    background: rgba(217, 119, 6, 0.14);
+    color: var(--status-searching);
+    border-color: transparent;
+}
+
+.history-sweetspot.low {
+    background: var(--status-disconnected-bg);
+    color: var(--status-disconnected);
+    border-color: transparent;
+}
+
+.rally-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 768px) {
+    .rally-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.rally-stat-item {
+    background: var(--bg-color);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rally-stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.rally-stat-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.rally-stat-value.clay {
+    color: var(--clay-solid);
+}
+
+.rally-stat-value small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+
+.rally-stats-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.radar-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 0;
+}
+
+.radar-svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    overflow: visible;
+}
+
+
+.radar-grid-poly {
+    fill: none;
+    stroke: var(--surface-border);
+    stroke-width: 1.2;
+}
+
+.radar-axis {
+    stroke: var(--surface-border);
+    stroke-width: 1;
+}
+
+.radar-area {
+    fill: var(--clay-surface);
+    stroke: var(--clay-solid);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.radar-dot {
+    fill: var(--clay-solid);
+    stroke: var(--surface);
+    stroke-width: 2;
+}
+
+.radar-label {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--text-main);
+}
+
+
+.stats-top-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
 /* RESPONZIVITA KOMPONENT */
 @media (max-width: 400px) {
     .status-badge {
@@ -638,6 +763,25 @@
     }
 }
 
+@media (min-width: 900px) {
+    .stats-top-layout {
+        grid-template-columns: 1fr 1.15fr;
+    }
+}
+
+.stats-filter-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+}
+
+.stats-filter-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
 @media (min-width: 1100px) {
     .stroke-type {
         font-size: 2.2rem;
@@ -646,4 +790,86 @@
     .stroke-speed {
         font-size: 1.8rem;
     }
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+}
+
+.modal-card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.modal-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+}
+
+.modal-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-msg {
+    font-size: 0.82rem;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.auth-msg.error {
+    background: var(--status-disconnected-bg);
+    color: var(--status-disconnected);
+}
+
+.auth-msg.info {
+    background: var(--status-connected-bg);
+    color: var(--status-connected);
+}
+
+.modal-switch {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.modal-switch button {
+    background: none;
+    border: none;
+    color: var(--clay-solid);
+    font-weight: 700;
+    cursor: pointer;
 }

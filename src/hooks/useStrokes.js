@@ -9,7 +9,7 @@ const isSameDay = (dateA, dateB) =>
     dateA.getMonth() === dateB.getMonth() &&
     dateA.getDate() === dateB.getDate();
 
-export function useStrokes(dateFilter = 'today', sideFilter = 'all') {
+export function useStrokes(dateFilter = 'today', sideFilter = 'all', userId = null) {
     const [history, setHistory] = useState([]);
     const lastPacketRef = useRef({ hwId: null, timeMs: 0 });
 
@@ -31,6 +31,10 @@ export function useStrokes(dateFilter = 'today', sideFilter = 'all') {
     });
 
     useEffect(() => {
+        if (!userId) {
+            setHistory([]);
+            return;
+        }
         const fetchHistory = async () => {
             try {
                 const { data, error } = await supabase
@@ -76,6 +80,7 @@ export function useStrokes(dateFilter = 'today', sideFilter = 'all') {
                 .from('strokes')
                 .insert([
                     {
+                        user_id: userId,
                         hardware_id: strokeWithContext.id,
                         rally_id: strokeWithContext.rallyId,
                         side: strokeWithContext.side,

@@ -1,5 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { Activity, Gauge, Zap, Target } from 'lucide-react';
+import { formatStrokeCount } from '../utils/formatters';
+import PlayerRadarChart from '../components/PlayerRadarChart';
+
+const RALLY_GAP_MS = 10 * 1000;
 
 export default function StatsPage({ todayStrokes, allHistory }) {
     const [statsScope, setStatsScope] = useState('today');
@@ -24,6 +28,55 @@ export default function StatsPage({ todayStrokes, allHistory }) {
             return valid.length ? Math.round(valid.reduce((sum, s) => sum + s.sweetSpot, 0) / valid.length) : null;
         };
 
+        const rallies = [];
+        let currentRally = [];
+
+        for (let i = 0; i < source.length; i++) {
+            const stroke = source[i];
+            if (currentRally.length === 0) {
+                currentRally.push(stroke);
+            } else {
+                const prev = currentRally[currentRally.length - 1];
+                const gapMs = Math.abs(prev.realDate - stroke.realDate);
+                if (stroke.rallyId !== prev.rallyId || gapMs > RALLY_GAP_MS) {
+                    rallies.push(currentRally);
+                    currentRally = [stroke];
+                } else {
+                    currentRally.push(stroke);
+                }
+            }
+        }
+        if (currentRally.length > 0) rallies.push(currentRally);
+
+        const rallyCount = rallies.length;
+        const longestRally = Math.max(...rallies.map((r) => r.length));
+        const avgRallyLength = (total / rallyCount).toFixed(1).replace('.', ',');
+
+        const finishCounts = {};
+        rallies.forEach((r) => {
+            const lastStroke = r[0];
+            const label = `${lastStroke.side} ${lastStroke.type}`.trim();
+            finishCounts[label] = (finishCounts[label] || 0) + 1;
+        });
+
+        let topFinishLabel = '--';
+        let topFinishCount = 0;
+        Object.entries(finishCounts).forEach(([label, count]) => {
+            if (count > topFinishCount) {
+                topFinishLabel = label;
+                topFinishCount = count;
+            }
+        });
+        const topFinishPct = rallyCount > 0 ? Math.round((topFinishCount / rallyCount) * 100) : 0;
+        const numericAvgRally = total / rallyCount;
+        const radarData = [
+            { label: 'Síla FH', value: Math.min(100, Math.round((avg(fhStrokes) / 95) * 100)) },
+            { label: 'Síla BH', value: Math.min(100, Math.round((avg(bhStrokes) / 85) * 100)) },
+            { label: 'Topspin', value: Math.round((topspinCount / total) * 100) },
+            { label: 'Čistota', value: avgSweetSpot(source) ?? 0 },
+            { label: 'Výdrž', value: Math.min(100, Math.round((numericAvgRally / 8) * 100)) },
+        ];
+
         return {
             total,
             avgSpeed: avg(source),
@@ -43,8 +96,47 @@ export default function StatsPage({ todayStrokes, allHistory }) {
             topspinPct: Math.round((topspinCount / total) * 100),
             slicePct: Math.round((sliceCount / total) * 100),
             volleyPct: Math.round((volleyCount / total) * 100),
+            rallyCount,
+            longestRally,
+            avgRallyLength,
+            topFinishLabel,
+            topFinishPct,
+            radarData
         };
     }, [statsScope, todayStrokes, allHistory]);
+
+    const overallRadarData = useMemo(() => {
+        const total = allHistory.length;
+        if (total === 0) return null;
+
+        const fh = allHistory.filter((s) => s.side === 'Forhend');
+        const bh = allHistory.filter((s) => s.side === 'Bekhend');
+        const topspinCount = allHistory.filter((s) => s.type === 'Topspin').length;
+
+        const avg = (arr) => arr.length ? Math.round(arr.reduce((sum, s) => sum + s.speed, 0) / arr.length) : 0;
+        const validSweet = allHistory.filter((s) => s.sweetSpot !== null && s.sweetSpot !== undefined);
+        const avgSweet = validSweet.length
+            ? Math.round(validSweet.reduce((sum, s) => sum + s.sweetSpot, 0) / validSweet.length)
+            : 0;
+
+        let rallyCount = 1;
+        for (let i = 1; i < total; i++) {
+            const prev = allHistory[i - 1];
+            const curr = allHistory[i];
+            if (curr.rallyId !== prev.rallyId || Math.abs(prev.realDate - curr.realDate) > RALLY_GAP_MS) {
+                rallyCount++;
+            }
+        }
+        const avgRally = total / rallyCount;
+
+        return [
+            { label: 'Síla FH', value: Math.min(100, Math.round((avg(fh) / 95) * 100)) },
+            { label: 'Síla BH', value: Math.min(100, Math.round((avg(bh) / 85) * 100)) },
+            { label: 'Topspin', value: Math.round((topspinCount / total) * 100) },
+            { label: 'Čistota', value: avgSweet },
+            { label: 'Výdrž', value: Math.min(100, Math.round((avgRally / 8) * 100)) },
+        ];
+    }, [allHistory]);
 
     return (
         <>
@@ -64,6 +156,44 @@ export default function StatsPage({ todayStrokes, allHistory }) {
                     </button>
                 </div>
             </div>
+
+            {(detailedStats || overallRadarData) && (
+                <div className="dashboard-top-grid">
+                    {detailedStats ? (
+                        <section className="card stats-card">
+                            <span className="card-title">
+                                ANALÝZA VÝMĚN ({detailedStats.rallyCount} {detailedStats.rallyCount === 1 ? 'výměna' : detailedStats.rallyCount < 5 ? 'výměny' : 'výměn'})
+                            </span>
+                            <div className="rally-stats-stack">
+                                <div className="rally-stat-item">
+                                    <span className="rally-stat-label">Průměrná délka</span>
+                                    <strong className="rally-stat-value">{detailedStats.avgRallyLength} <small>úderů</small></strong>
+                                </div>
+                                <div className="rally-stat-item">
+                                    <span className="rally-stat-label">Nejdelší výměna</span>
+                                    <strong className="rally-stat-value clay">{formatStrokeCount(detailedStats.longestRally)}</strong>
+                                </div>
+                                <div className="rally-stat-item">
+                                    <span className="rally-stat-label">Nejčastější poslední úder</span>
+                                    <strong className="rally-stat-value">{detailedStats.topFinishLabel} <small>({detailedStats.topFinishPct} %)</small></strong>
+                                </div>
+                            </div>
+                        </section>
+                    ) : (
+                        <section className="card stats-card">
+                            <span className="card-title">ANALÝZA VÝMĚN</span>
+                            <p className="placeholder-text">Pro zvolené období zatím nejsou žádné výměny.</p>
+                        </section>
+                    )}
+
+                    {overallRadarData && (
+                        <section className="card stats-card">
+                            <span className="card-title">CELKOVÝ PROFIL HRÁČE</span>
+                            <PlayerRadarChart data={overallRadarData} />
+                        </section>
+                    )}
+                </div>
+            )}
 
             {!detailedStats ? (
                 <div className="card">
@@ -98,7 +228,7 @@ export default function StatsPage({ todayStrokes, allHistory }) {
 
                         <div className="card kpi-card">
                             <div className="kpi-header">
-                                <span className="card-title">ČISTOTA ZÁSAHU</span>
+                                <span className="card-title">PRŮMĚRNÁ ČISTOTA ZÁSAHU</span>
                                 <div className="kpi-icon"><Target size={16} /></div>
                             </div>
                             <div className="kpi-value">
@@ -112,7 +242,7 @@ export default function StatsPage({ todayStrokes, allHistory }) {
                             <span className="card-title">POMĚR FORHEND VS. BEKHEND</span>
                             <div className="stat-bar-block">
                                 <div className="stat-bar-labels">
-                                    <span>Forhend ({detailedStats.fhCount} • Ø {detailedStats.fhAvgSpeed} km/h)</span>
+                                    <span>Forhend ({detailedStats.fhCount} • {detailedStats.fhAvgSpeed} km/h)</span>
                                     <strong>{detailedStats.fhPct} %</strong>
                                 </div>
                                 <div className="stat-track">
@@ -122,7 +252,7 @@ export default function StatsPage({ todayStrokes, allHistory }) {
 
                             <div className="stat-bar-block">
                                 <div className="stat-bar-labels">
-                                    <span>Bekhend ({detailedStats.bhCount} • Ø {detailedStats.bhAvgSpeed} km/h)</span>
+                                    <span>Bekhend ({detailedStats.bhCount} • {detailedStats.bhAvgSpeed} km/h)</span>
                                     <strong>{detailedStats.bhPct} %</strong>
                                 </div>
                                 <div className="stat-track">
@@ -132,7 +262,7 @@ export default function StatsPage({ todayStrokes, allHistory }) {
 
                             {detailedStats.avgSweetSpot !== null && (
                                 <>
-                                    <span className="card-title" style={{ marginTop: 6 }}>KVALITA ZÁSAHU (SWEET-SPOT)</span>
+                                    <span className="card-title" style={{ marginTop: 6 }}>PRŮMĚRNÁ KVALITA ZÁSAHU (SWEET-SPOT)</span>
                                     <div className="stat-bar-block">
                                         <div className="stat-bar-labels">
                                             <span>Forhend čistota</span>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatStrokeCount } from '../utils/formatters';
+import { formatStrokeCount, getSweetSpotInfo } from '../utils/formatters';
 
 export default function HistoryPage({
     dateFilter,
@@ -65,18 +65,28 @@ export default function HistoryPage({
                                             </span>
                                         </div>
                                         <ul className="history-list">
-                                            {group.strokes.map((item, idx) => (
-                                                <li
-                                                    key={item.dbId || `${group.groupKey}-${item.id}-${idx}`}
-                                                    className={`history-item ${item.side === 'Forhend' ? 'fh' : 'bh'}`}
-                                                >
-                                                    <div className="history-item-left">
-                                                        <span className="history-time">[{item.timestamp}]</span>
-                                                        <span className="history-tag">{item.side} {item.type}</span>
-                                                    </div>
-                                                    <span className="history-speed">{item.speed} km/h</span>
-                                                </li>
-                                            ))}
+                                            {group.strokes.map((item, idx) => {
+                                                const spot = getSweetSpotInfo(item.sweetSpot);
+                                                return (
+                                                    <li
+                                                        key={item.dbId || `${group.groupKey}-${item.id}-${idx}`}
+                                                        className={`history-item ${item.side === 'Forhend' ? 'fh' : 'bh'}`}
+                                                    >
+                                                        <div className="history-item-left">
+                                                            <span className="history-time">[{item.timestamp}]</span>
+                                                            <span className="history-tag">{item.side} {item.type}</span>
+                                                        </div>
+                                                        <div className="history-item-right">
+                                                            {spot && (
+                                                                <span className={`history-sweetspot ${spot.tier}`}>
+                                                                    {item.sweetSpot}% ({spot.label})
+                                                                </span>
+                                                            )}
+                                                            <span className="history-speed">{item.speed} km/h</span>
+                                                        </div>
+                                                    </li>
+                                                );
+                                            })}
                                         </ul>
                                     </div>
                                 ))}

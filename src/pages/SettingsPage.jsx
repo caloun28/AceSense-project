@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, LogOut } from 'lucide-react';
 
 export default function SettingsPage({
     racketProfile,
@@ -7,7 +7,9 @@ export default function SettingsPage({
     batteryLevel,
     totalStrokesCount,
     theme,
-    setTheme
+    setTheme,
+    user,
+    onSignOut
 }) {
     return (
         <div className="dashboard-top-grid">
@@ -81,6 +83,24 @@ export default function SettingsPage({
                     <span>Uložených úderů v DB</span>
                     <strong>{totalStrokesCount}</strong>
                 </div>
+
+                {user && (
+                    <>
+                        <span className="card-title" style={{ marginTop: 8 }}>ÚČET</span>
+                        <div className="settings-info-row">
+                            <span>Přihlášený e-mail</span>
+                            <strong>{user.email}</strong>
+                        </div>
+                        <button
+                            type="button"
+                            className="btn-toggle disconnect"
+                            style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 4 }}
+                            onClick={onSignOut}
+                        >
+                            <LogOut size={16} /> Odhlásit se
+                        </button>
+                    </>
+                )}
             </section>
         </div>
     );
