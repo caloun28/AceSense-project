@@ -1,0 +1,81 @@
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+}
+
+.modal-card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    padding: 28px;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.modal-card h2 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+}
+
+.modal-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-msg {
+    font-size: 0.82rem;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.auth-msg.error {
+    background: var(--status-disconnected-bg);
+    color: var(--status-disconnected);
+}
+
+.auth-msg.info {
+    background: var(--status-connected-bg);
+    color: var(--status-connected);
+}
+
+.modal-switch {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.modal-switch button {
+    background: none;
+    border: none;
+    color: var(--clay-solid);
+    font-weight: 700;
+    cursor: pointer;
+}

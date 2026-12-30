@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, Bluetooth, ShieldCheck, Zap, ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Zap, Target, TrendingUp, Smartphone } from 'lucide-react';
 
 export default function LandingPage({ onOpenLogin, onOpenSignup }) {
     return (
@@ -13,9 +13,8 @@ export default function LandingPage({ onOpenLogin, onOpenSignup }) {
                     </div>
 
                     <nav className="landing-links">
+                        <a href="#co-zjistis">Co zjistíš</a>
                         <a href="#jak-to-funguje">Jak to funguje</a>
-                        <a href="#funkce">Analýza úderů</a>
-                        <a href="#cenik">Tarify</a>
                     </nav>
 
                     <div className="landing-nav-actions">
@@ -23,68 +22,68 @@ export default function LandingPage({ onOpenLogin, onOpenSignup }) {
                             Přihlásit se
                         </button>
                         <button className="btn-clay-pill" onClick={onOpenSignup}>
-                            Začít trénovat
+                            Začít zdarma
                         </button>
                     </div>
                 </div>
             </header>
 
-            {/* Tmavá Hero sekce ve stylu RunnerPro */}
+            {/* Hero sekce */}
             <section className="landing-hero">
                 <div className="landing-container landing-hero-grid">
                     <div className="landing-hero-left">
                         <div className="hero-pill">
                             <span className="pulse-dot" />
-                            CHYTRÝ TELEMETRICKÝ SENZOR NA TENISOVOU RAKETU
+                            CHYTRÝ TRÉNINKOVÝ PARŤÁK NA TVOU RAKETU
                         </div>
 
                         <h1 className="hero-title">
-                            Posuň svou hru na kurtu bez{' '}
-                            <span className="hero-gradient-text">zbytečného hádání.</span>
+                            Konečně víš, jak doopravdy hraješ.{' '}
+                            <span className="hero-gradient-text">Úder po úderu.</span>
                         </h1>
 
                         <p className="hero-subtitle">
-                            Připoj senzor přes Web Bluetooth přímo v prohlížeči. Sleduj rychlost švihu,
-                            rozpoznání topspinu i slicu a kompletní historii každé výměny v reálném čase.
+                            Nasaď lehký senzor na raketu, vezmi si telefon na lavičku a soustřeď se jen na míček.
+                            AceSense za tebe změří sílu švihu, přesnost zásahu i průběh každé výměny.
                         </p>
 
                         <div className="hero-cta-group">
                             <button className="btn-clay-pill btn-lg" onClick={onOpenSignup}>
-                                Vytvořit účet zdarma <ArrowRight size={18} />
+                                Vyzkoušet zdarma <ArrowRight size={18} />
                             </button>
-                            <a href="#jak-to-funguje" className="btn-outline-pill btn-lg">
-                                Jak to funguje
+                            <a href="#co-zjistis" className="btn-outline-pill btn-lg">
+                                Co všechno uvidíš
                             </a>
                         </div>
 
                         <div className="hero-metrics">
                             <div>
-                                <div className="hero-metric-val">416 Hz</div>
-                                <div className="hero-metric-label">Vzorkování IMU</div>
+                                <div className="hero-metric-val">100 %</div>
+                                <div className="hero-metric-label">Zdarma v prohlížeči</div>
                             </div>
                             <div>
-                                <div className="hero-metric-val text-clay">Web BLE</div>
-                                <div className="hero-metric-label">Bez instalace aplikace</div>
+                                <div className="hero-metric-val text-clay">0 aplikací</div>
+                                <div className="hero-metric-label">Nic nestahuješ</div>
                             </div>
                             <div>
-                                <div className="hero-metric-val">FH / BH</div>
-                                <div className="hero-metric-label">Topspin, Slice &amp; Volej</div>
+                                <div className="hero-metric-val">3 vteřiny</div>
+                                <div className="hero-metric-label">Rychlé připojení</div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Pravá karta – živá ukázka úderu */}
+                    {/* Pravá karta – lidská ukázka tréninku */}
                     <div className="landing-hero-right">
                         <div className="hero-preview-card">
                             <div className="preview-card-top">
-                                <span className="preview-label">ŽIVÁ TELEMETRIE • KURT #1</span>
-                                <span className="preview-badge">PŘIPOJENO</span>
+                                <span className="preview-label">DNES NA KURTU</span>
+                                <span className="preview-badge">ŽIVĚ</span>
                             </div>
 
                             <div className="preview-stroke-box">
                                 <div>
                                     <div className="preview-stroke-side">Forhend Topspin</div>
-                                    <div className="preview-stroke-meta">Výměna #14 • Právě teď</div>
+                                    <div className="preview-stroke-meta">Trefeno čistě středem • Právě teď</div>
                                 </div>
                                 <div className="preview-stroke-speed">
                                     84 <span>km/h</span>
@@ -93,96 +92,104 @@ export default function LandingPage({ onOpenLogin, onOpenSignup }) {
 
                             <div className="preview-mini-grid">
                                 <div className="preview-mini-stat">
-                                    <span>Dnes úderů</span>
-                                    <strong>142</strong>
+                                    <span>Odehráno</span>
+                                    <strong>142 úderů</strong>
                                 </div>
                                 <div className="preview-mini-stat">
-                                    <span>Max. rychlost</span>
+                                    <span>Nejtvrdší rána</span>
                                     <strong className="text-clay">96 km/h</strong>
                                 </div>
                                 <div className="preview-mini-stat">
-                                    <span>Baterie</span>
-                                    <strong>88 %</strong>
+                                    <span>Čistý zásah</span>
+                                    <strong>89 %</strong>
                                 </div>
                             </div>
 
-                            <div className="preview-packet">
-                                <span>BLE PAKET: 142|FH-T 84 14|18ms</span>
-                                <span className="preview-ack">ACK OK</span>
+                            <div className="preview-footer-note">
+                                Každý trénink se ti automaticky uloží do vlastního profilu.
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Co o své hře konečně zjistíš */}
+            <section id="co-zjistis" className="landing-section">
+                <div className="landing-container">
+                    <div className="section-head">
+                        <span className="section-kicker">TVOJE HRA V ČÍSLECH</span>
+                        <h2>Odpovědi na otázky, které si na kurtu klade každý</h2>
+                        <p>Bez složitých grafů a zbytečné teorie. Na první pohled vidíš, co ti jde a kde máš rezervy.</p>
+                    </div>
+
+                    <div className="benefits-grid">
+                        <div className="benefit-card">
+                            <div className="benefit-icon"><Zap size={22} /></div>
+                            <h3>Jak rychle doopravdy šviháš?</h3>
+                            <p>Zjisti, jestli tvůj forhend jen „působí“ rychle, nebo v něm máš skutečnou ránu – a porovnej ho se svým bekhendem.</p>
+                        </div>
+
+                        <div className="benefit-card">
+                            <div className="benefit-icon"><Target size={22} /></div>
+                            <h3>Trefuješ míček čistě středem?</h3>
+                            <p>Sleduj, jak často míček sedne přímo na ideální místo výpletu a kdy už ztrácíš kontrolu úderem blíž k rámu.</p>
+                        </div>
+
+                        <div className="benefit-card">
+                            <div className="benefit-icon"><TrendingUp size={22} /></div>
+                            <h3>Zlepšuješ se z týdne na týden?</h3>
+                            <p>Všechny tréninky zůstávají na jednom místě. Přehledně vidíš délku výměn, styl hry i celkový posun.</p>
+                        </div>
+
+                        <div className="benefit-card">
+                            <div className="benefit-icon"><Smartphone size={22} /></div>
+                            <h3>Žádné kabely, žádná instalace</h3>
+                            <p>Stačí otevřít stránku v telefonu nebo na počítači, kliknout na tlačítko a hned jsi připojený k raketě.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
             {/* Jak to funguje */}
-            <section id="jak-to-funguje" className="landing-section">
+            <section id="jak-to-funguje" className="landing-section landing-section-alt">
                 <div className="landing-container">
                     <div className="section-head">
-                        <span className="section-kicker">JEDNODUCHÝ SYSTÉM</span>
-                        <h2>Od nasazení na raketu po analýzu za 10 sekund</h2>
-                        <p>Žádné složité párování v systému telefonu. Vše běží přímo přes prohlížeč a ukládá se do cloudu.</p>
+                        <span className="section-kicker">JEDNODUCHÝ START</span>
+                        <h2>Stačí tři kroky a máš data z každého tréninku</h2>
                     </div>
 
                     <div className="steps-grid">
                         <div className="step-card">
                             <div className="step-num">1</div>
-                            <h3>Nasadíš AceSense na raketu</h3>
-                            <p>Lehký modul s XIAO nRF52840 probudíš plynulou otočkou rakety o 360° – v tašce šetří baterii v hlubokém spánku.</p>
+                            <h3>Připneš senzor</h3>
+                            <p>Nijak ti nepřekáží v ruce ani nemění pocit ze švihu. V tašce sám usne, aby vydržel nabitý co nejdéle.</p>
                         </div>
                         <div className="step-card">
                             <div className="step-num">2</div>
-                            <h3>Klikneš na „Připojit“</h3>
-                            <p>Web Bluetooth se okamžitě spojí se senzorem a synchronizuje i údery uložené v kruhové paměti během hry.</p>
+                            <h3>Otevřeš web a hraješ</h3>
+                            <p>Přihlásíš se ke svému účtu, jedním kliknutím spojíš raketu s prohlížečem a pak už se jen bavíš hrou.</p>
                         </div>
                         <div className="step-card">
                             <div className="step-num">3</div>
-                            <h3>Analyzuješ svůj trénink</h3>
-                            <p>Po tréninku vidíš rozpad na jednotlivé výměny, poměr forhendu k bekhendu i rychlostní progres.</p>
+                            <h3>Koukneš, co ti šlo nejlíp</h3>
+                            <p>Po tréninku máš na obrazovce jasné shrnutí – nejtvrdší úder dne, nejdelší výměnu i svůj profil hráče.</p>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* Ceník Free vs PRO */}
-            <section id="cenik" className="landing-section landing-section-alt">
-                <div className="landing-container pricing-container">
-                    <div className="section-head">
-                        <span className="section-kicker">ČLENSTVÍ</span>
-                        <h2>Vyber si svůj tréninkový režim</h2>
-                    </div>
-
-                    <div className="pricing-grid">
-                        <div className="price-card">
-                            <div>
-                                <h3>Základní účet</h3>
-                                <p className="price-desc">Pro běžné měření na kurtu</p>
-                                <div className="price-amount">0 Kč <span>/ navždy</span></div>
-                                <ul className="price-list">
-                                    <li><Check size={16} /> Živý přenos úderů přes Web Bluetooth</li>
-                                    <li><Check size={16} /> Rozpoznání FH/BH, Topspin, Slice a Volej</li>
-                                    <li><Check size={16} /> Historie tréninků za posledních 7 dní</li>
-                                </ul>
-                            </div>
-                            <button className="btn-outline-dark" onClick={onOpenSignup}>
-                                Registrovat zdarma
+            {/* Závěrečné CTA (místo předplatného) */}
+            <section className="landing-section landing-cta-section">
+                <div className="landing-container">
+                    <div className="cta-banner">
+                        <h2>Připravený vidět svůj tenis jinak?</h2>
+                        <p>Založ si vlastní účet během pár sekund a měj všechny své tréninky přehledně na jednom místě.</p>
+                        <div className="cta-banner-actions">
+                            <button className="btn-clay-pill btn-lg" onClick={onOpenSignup}>
+                                Vytvořit účet zdarma <ArrowRight size={18} />
                             </button>
-                        </div>
-
-                        <div className="price-card price-card-pro">
-                            <span className="pro-ribbon">NEJOBLÍBENĚJŠÍ</span>
-                            <div>
-                                <h3>AceSense PRO</h3>
-                                <p className="price-desc">Kompletní analytika pro závodní hráče</p>
-                                <div className="price-amount">149 Kč <span>/ měsíc</span></div>
-                                <ul className="price-list">
-                                    <li><Check size={16} /> Neomezený archiv všech tréninků a zápasů</li>
-                                    <li><Check size={16} /> Analýza poklesu rychlosti v dlouhých výměnách</li>
-                                    <li><Check size={16} /> Sdílení tréninkového reportu pro trenéra</li>
-                                </ul>
-                            </div>
-                            <button className="btn-clay-pill w-full" onClick={onOpenSignup}>
-                                Vyzkoušet AceSense PRO
+                            <button className="btn-outline-pill btn-lg" onClick={onOpenLogin}>
+                                Už mám účet
                             </button>
                         </div>
                     </div>

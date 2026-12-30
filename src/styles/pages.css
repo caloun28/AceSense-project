@@ -1,0 +1,493 @@
+/* ========================================================
+   DASHBOARD
+   ======================================================== */
+.dashboard-top-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.card-racket,
+.card-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.racket-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.racket-main-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 6px 0;
+}
+
+.racket-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--clay-surface);
+    color: var(--clay-solid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.racket-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.racket-name {
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.racket-model {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.stroke-highlight {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.stroke-type {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.stroke-type.fh {
+    color: var(--clay-solid);
+}
+
+.stroke-type.bh {
+    color: var(--bh-color);
+}
+
+.stroke-speed {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--surface-border);
+    padding-top: 10px;
+}
+
+.meta-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.rally-badge-hero {
+    background: var(--clay-badge-bg);
+    color: var(--clay-hover);
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-weight: 800;
+    font-size: 0.75rem;
+}
+
+.sweetspot-badge {
+    padding: 3px 9px;
+    border-radius: var(--radius-sm);
+    font-weight: 800;
+    font-size: 0.75rem;
+}
+
+.sweetspot-badge.good {
+    background: var(--status-connected-bg);
+    color: var(--status-connected);
+}
+
+.sweetspot-badge.mid {
+    background: rgba(217, 119, 6, 0.14);
+    color: var(--status-searching);
+}
+
+.sweetspot-badge.low {
+    background: var(--status-disconnected-bg);
+    color: var(--status-disconnected);
+}
+
+/* ========================================================
+   HISTORIE
+   ======================================================== */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+}
+
+.history-grouped-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.session-group {
+    background: var(--bg-color);
+    border: 2px solid var(--clay-border);
+    border-left: 6px solid var(--clay-solid);
+    border-radius: var(--radius-md);
+}
+
+.session-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--clay-surface-solid);
+    border-bottom: 2px solid var(--clay-border);
+    border-radius: 10px 10px 0 0;
+}
+
+.session-header strong {
+    color: var(--clay-solid);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.session-body {
+    padding: 14px 16px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.rally-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rally-group-title {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.rally-count {
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: none;
+    font-size: 0.75rem;
+}
+
+.history-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+    padding: 11px 16px;
+    font-size: 0.88rem;
+}
+
+.history-item.fh {
+    border-left: 3px solid var(--clay-solid);
+}
+
+.history-item.bh {
+    border-left: 3px solid #64748b;
+}
+
+.history-item-left,
+.history-item-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-family: monospace;
+}
+
+.history-tag {
+    font-weight: 600;
+}
+
+.history-speed {
+    font-weight: 700;
+    font-family: monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--clay-solid);
+    white-space: nowrap;
+    min-width: 72px;
+    text-align: right;
+}
+
+.history-sweetspot {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--bg-color);
+    padding: 2px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--surface-border);
+}
+
+.history-sweetspot.good {
+    background: var(--status-connected-bg);
+    color: var(--status-connected);
+    border-color: transparent;
+}
+
+.history-sweetspot.mid {
+    background: rgba(217, 119, 6, 0.14);
+    color: var(--status-searching);
+    border-color: transparent;
+}
+
+.history-sweetspot.low {
+    background: var(--status-disconnected-bg);
+    color: var(--status-disconnected);
+    border-color: transparent;
+}
+
+/* ========================================================
+   STATISTIKY & PAVOUK
+   ======================================================== */
+.stats-card,
+.settings-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.stat-bar-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+}
+
+.stat-track {
+    height: 10px;
+    background: var(--bg-color);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+}
+
+.stat-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.stat-fill.fh {
+    background: var(--clay-solid);
+}
+
+.stat-fill.bh {
+    background: var(--bh-color);
+}
+
+.stat-fill.volley {
+    background: var(--status-connected);
+}
+
+.rally-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.rally-stats-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.rally-stat-item {
+    background: var(--bg-color);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rally-stat-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.rally-stat-value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.rally-stat-value.clay {
+    color: var(--clay-solid);
+}
+
+.rally-stat-value small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.radar-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 0;
+}
+
+.radar-svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    overflow: visible;
+}
+
+.radar-grid-poly {
+    fill: none;
+    stroke: var(--surface-border);
+    stroke-width: 1.2;
+}
+
+.radar-axis {
+    stroke: var(--surface-border);
+    stroke-width: 1;
+}
+
+.radar-area {
+    fill: var(--clay-surface);
+    stroke: var(--clay-solid);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.radar-dot {
+    fill: var(--clay-solid);
+    stroke: var(--surface);
+    stroke-width: 2;
+}
+
+.radar-label {
+    font-size: 11px;
+    font-weight: 700;
+    fill: var(--text-main);
+}
+
+/* ========================================================
+   NASTAVENÍ
+   ======================================================== */
+.settings-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--surface-border);
+    font-size: 0.9rem;
+}
+
+.settings-info-row:last-child {
+    border-bottom: none;
+}
+
+.theme-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ========================================================
+   RESPONZIVITA STRÁNEK
+   ======================================================== */
+@media (min-width: 768px) {
+    .dashboard-top-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rally-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .stroke-type {
+        font-size: 1.9rem;
+    }
+
+    .stroke-speed {
+        font-size: 1.6rem;
+    }
+}
+
+@media (min-width: 1100px) {
+    .stroke-type {
+        font-size: 2.2rem;
+    }
+
+    .stroke-speed {
+        font-size: 1.8rem;
+    }
+}

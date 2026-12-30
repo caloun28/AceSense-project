@@ -1,13 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { useAceSenseBLE } from './hooks/useAceSenseBLE';
 import { useStrokes } from './hooks/useStrokes';
+import { useAuth } from './hooks/useAuth';
 import { Sidebar, Topbar, BottomNav } from './components/Navigation';
+import AuthModel from './components/AuthModel';
+import LandingPage from './pages/LandingPage';
 import DashboardPage from './pages/DashboardPage';
 import HistoryPage from './pages/HistoryPage';
 import StatsPage from './pages/StatsPage';
 import SettingsPage from './pages/SettingsPage';
 
 export default function App() {
+  const { user, loading, signIn, signUp, signOut } = useAuth();
+  const [authMode, setAuthMode] = useState(null);
+  console.log('AUTH STAV:', { user, loading, authMode });
+
+
   const [activeTab, setActiveTab] = useState('dashboard');
   const [dateFilter, setDateFilter] = useState('today');
   const [sideFilter, setSideFilter] = useState('all');
@@ -49,9 +57,33 @@ export default function App() {
     filteredHistory,
     groupedSessions,
     handleStrokeReceived
-  } = useStrokes(dateFilter, sideFilter);
+  } = useStrokes(dateFilter, sideFilter, user?.id ?? null);
 
   const { connect, disconnect, isConnected, isSearching, batteryLevel } = useAceSenseBLE(handleStrokeReceived);
+
+  if (loading) {
+    return null;
+  }
+
+  if (!user) {
+    return (
+      <>
+        <LandingPage
+          onOpenLogin={() => setAuthMode('login')}
+          onOpenSignup={() => setAuthMode('signup')}
+        />
+        {authMode && (
+          <AuthModel
+            mode={authMode}
+            setMode={setAuthMode}
+            onClose={() => setAuthMode(null)}
+            onSignIn={signIn}
+            onSignUp={signUp}
+          />
+        )}
+      </>
+    );
+  }
 
   return (
     <div className="app-shell">
@@ -108,6 +140,8 @@ export default function App() {
               totalStrokesCount={allHistory.length}
               theme={theme}
               setTheme={setTheme}
+              user={user}
+              onSignOut={signOut}
             />
           )}
         </main>
